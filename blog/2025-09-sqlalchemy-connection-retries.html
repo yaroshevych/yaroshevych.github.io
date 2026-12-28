@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lack of connection retries is one of the many quirks of SQLAlchemy — Oleg Yaroshevych</title>
+<meta name="description" content="It’s a deep technical topic, relevant for anyone chasing five-nines reliability. Especially in microservices environments, where connectivity is affected by network congestion, port…">
+<script>
+try {
+  const t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch (e) {}
+</script>
+<meta name="author" content="Oleg Yaroshevych">
+<meta property="article:published_time" content="2025-09-28T15:39:47.144Z">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../">Oleg Yaroshevych</a>
+</header>
+<main>
+<article>
+  <header class="post-header">
+    <p class="post-meta">28 September 2025</p>
+  </header>
+  <div class="post-body">
+<p>Lack of connection retries is one of the many quirks of SQLAlchemy</p>
+<p>It’s a deep technical topic, relevant for anyone chasing five-nines reliability. Especially in microservices environments, where connectivity is affected by network congestion, port exhaustion, or container scaling side effects.</p>
+<h2>Step 1: Understand the fundamentals</h2>
+<p>It's not intuitive, but SQLAlchemy doesn't establish DB connection when the <code>Session</code> is created - e.g. at the start of a FastAPI request. A connection is only requested once DB transaction begins — which is scattered across your code. To make things worse, SQLAlchemy begins transactions implicitly, to comply with PEP-249. TLDR: it's really hard to track DB connection lifecycle in the application code.</p>
+<p>There is a central place for DB connection management though - SQLAlchemy connection pools. Within the pool, there are two main scenarios: creating new DB connection, and checking-out existing one. If you're using PgBouncer with Postgres (as you should), <code>NullPool</code> is the right choice - it doesn't cache any connections. Otherwise, use <code>AsyncAdaptedQueuePool</code>.</p>
+<h2>Step 2: Measure the problem</h2>
+<p>All real-world software problems must have measurement. This is especially true for reliability problems. Once we have measurement, we can build dashboards, alerts, and perform deep dives into specific incidents.</p>
+<p>SQLAlchemy has robust event API that can be used for logging, but it doesn't emit events for connection errors. One option is to query application logs or create log-based metrics. Tip: search for <code>sqlalchemy.exc</code> in logs, or DBAPI-specific errors like <code>ConnectionRefusedError</code> from <code>asyncpg</code>. Another option is to override the Pool class and instrument it directly with OpenTelemetry.</p>
+<h2>Step 3: Prototype, test, and ship</h2>
+<p>Prototyping is essential, since SQLAlchemy can be used in many different ways: sync or async, with different DBAPI drivers, etc. I tested my solution with both <code>asyncpg</code> and <code>psycopg</code> drivers in async mode.</p>
+<p>I'm a big fan of imperative style, and luckily SQLAlchemy class hierarchy is pretty straightforward. Extending base classes makes it easy to add custom observability and retry logic, with exponential delays and jitter. I tested solutions for both pooled and non-pooled connections - locally with Docker, and on GCP. Check the repository link for a short demo.</p>
+<hr />
+<p>The last time I faced a DB connectivity issue, adding a retry mechanism eliminated the final reliability gaps, and earned us one more “nine” of reliability.</p>
+<p><a href="https://github.com/yaroshevych/SqlAlchemyFaultTolerantPool">https://github.com/yaroshevych/SqlAlchemyFaultTolerantPool</a></p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-nav">
+      <a href="./">← All posts</a>
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7378091060574535680/">Comment on LinkedIn →</a>
+    </div>
+  </footer>
+</article>
+</main>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+  <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<script>
+(function () {
+  const root = document.documentElement;
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

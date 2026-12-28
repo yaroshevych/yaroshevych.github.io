@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing — Oleg Yaroshevych</title>
+<meta name="description" content="Posts by Oleg Yaroshevych">
+<script>
+try {
+  const t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch (e) {}
+</script>
+<meta name="author" content="Oleg Yaroshevych">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../">Oleg Yaroshevych</a>
+</header>
+<main>
+<div class="page-header">
+  <h1>Writing</h1>
+</div>
+<div class="post-list">
+  <article class="post-item">
+    <p class="meta">25 December 2026</p>
+    <h2><a href="2026-12-tooling-and-reliability.html">As of last month, more than half of my team&#x27;s effort went into tooling and reliability. Ask anyone in hedge…</a></h2>
+    <p class="excerpt">Back in big tech, I&#x27;d usually set aside 20% of team time for non-project work. Maybe 40% if the system is unstable. Not anymore. When one person ships 100 PRs/day, execution is no longer…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">23 December 2026</p>
+    <h2><a href="2026-12-qol-project-already-exists.html">Was about to start a small project to solve one of my niche, quality of life needs. Turns out, the thing…</a></h2>
+    <p class="excerpt">What a time to be alive.</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">21 November 2026</p>
+    <h2><a href="2026-11-self-hosted-prefect-at-scale.html">Self-hosted Prefect doesn&#x27;t scale beyond moderate workflows with out-of-the-box config. Like other…</a></h2>
+    <p class="excerpt">API cluster: intuitively, as workloads grow, people tend to increase the number of API servers or polling workers. Wrong move. To reach hundreds of concurrent flows, we used just 3-5 API…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">21 October 2026</p>
+    <h2><a href="2026-10-code-reviews-superpowers.html">While everyone is getting rid of code reviews... I&#x27;m doubling down on them. It&#x27;s a tool to learn and share…</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">29 August 2026</p>
+    <h2><a href="2026-08-ai-computer-use-ux.html">The key challenge in AI computer-use UX is user input/output.</a></h2>
+    <p class="excerpt">Agent-facing I/O is mostly a technical problem. It can be solved with GPU-accelerated OCR and AX, window management, mouse/keyboard control, etc. See for CLI implementation. User-facing I/O…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">25 July 2026</p>
+    <h2><a href="2026-07-slop-vs-ai-pr-descriptions.html">What’s worse: LLM code slop or AI-written PR descriptions?</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">26 June 2026</p>
+    <h2><a href="2026-06-reviewing-10k-loc-per-day.html">By my estimate, I&#x27;m reading north of 10K LOC per day in PR reviews. Closed-loop agentic engineering is not…</a></h2>
+    <p class="excerpt">There are many reasons for this: - Comprehension and knowledge sharing - AI is still not good enough with system design - Unlike agents, devs are lazy and strive for simple solutions. Some…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">22 June 2026</p>
+    <h2><a href="2026-06-autoresearch-loop-for-systems.html">Couple of weeks ago, I shipped the results of my first autoresearch loop. All it took was one night, eight…</a></h2>
+    <p class="excerpt">For the longest time, I’ve been sceptical of anything fully autonomous, since local dev environment is genuinely faster than cloud-first agentic harness, once you take rework into account…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">3 June 2026</p>
+    <h2><a href="2026-06-cursor-and-chinese-models.html">From my vantage point, Cursor is the best thing that could have happened to Chinese models.</a></h2>
+    <p class="excerpt">Most reputable Western companies would think twice before rolling out a coding model like Kimi K2.5. Any production incident and the public will be merciless about your model of choice…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">22 May 2026</p>
+    <h2><a href="2026-05-oncall-rotation-minimum-four.html">I don&#x27;t believe in one-person teams. If you own anything of substance, you should have at least four people…</a></h2>
+    <p class="excerpt">One of the four is too junior - you have three people in your rotation, not four. One is not onboarded yet - same thing. One is borrowed from another team - better than nothing, but doesn&#x27;t…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">19 May 2026</p>
+    <h2><a href="2026-05-agent-memory-slop.html">If you want to see the AI slop in action, look no further than the agent memory systems.</a></h2>
+    <p class="excerpt">This area has both a legitimate market gap and a very interesting technical challenge. It draws tons of companies and solo builders. Unfortunately, not all of them have taste, persistence…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">17 May 2026</p>
+    <h2><a href="2026-05-mythical-agent-day.html">I&#x27;m wondering if there will be a sequel to &quot;The Mythical Man-Month&quot;. Something like &quot;The Mythical Agent-Day&quot;.</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">12 May 2026</p>
+    <h2><a href="2026-05-back-to-desktops-and-tuis.html">It&#x27;s interesting how industry went from desktops→web→mobile, and now back to desktops. The innovation, which…</a></h2>
+    <p class="excerpt">It&#x27;s amazing that most of this great software can be found for free on GitHub, or custom-built in a week.</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">30 April 2026</p>
+    <h2><a href="2026-04-end-of-plan-mode.html">The era of Plan mode is over. Just a couple of months ago, the whole industry was buzzing about it: best…</a></h2>
+    <p class="excerpt">The models just keep getting better. One-sentence problem statement, well-organised codebase, a couple of pointed questions from the agent. Boom! You&#x27;ve got your implementation. If a…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">28 April 2026</p>
+    <h2><a href="2026-04-agent-memory-systems-roundup.html">Someone did the homework on agent memory systems</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">23 April 2026</p>
+    <h2><a href="2026-04-local-models-and-cloud-privacy.html">Local models are not ready for prime time yet, at least on average hardware. So I&#x27;ve been thinking about…</a></h2>
+    <p class="excerpt">The idea was to use a local obfuscation model, send the modified input to the cloud, then de-obfuscate the answer locally. There are two key aspects of the input: 1. Semantics and the…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">20 April 2026</p>
+    <h2><a href="2026-04-team-ai-memory-solutions.html">I have started exploring existing solutions for team-level AI memory. In the spirit of hacking culture -…</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">15 April 2026</p>
+    <h2><a href="2026-04-desktop-control-in-two-weeks.html">Back in the day, this would have taken two senior engineers six months. I built Desktop Control in two weeks…</a></h2>
+    <p class="excerpt">AI coding is the biggest revolution of the last decade, but it&#x27;s not a vibecoder&#x27;s paradise. To build complex systems, you still need deep knowledge and mental capacity to handle…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">7 April 2026</p>
+    <h2><a href="2026-04-dump-tool-for-agent-logs.html">I built &quot;dump&quot; - a tool to export proprietary, agent-owned conversation logs into Markdown. Intuitively, it…</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">2 April 2026</p>
+    <h2><a href="2026-04-desktop-control-cli.html">Desktop Control is a command-line tool for local AI agents to work with your computer screen and…</a></h2>
+    <p class="excerpt">My motivation was to create a tool to automate anything I can personally do, without searching for obscure skills or plugins. If an app exposes a CLI interface - great, I&#x27;ll use it. If it…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">23 March 2026</p>
+    <h2><a href="2026-03-haiku-most-used-model.html">Was doing some housekeeping, and found that Haiku was my most used model in the last month. Didn&#x27;t expect…</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">11 March 2026</p>
+    <h2><a href="2026-03-claude-skills-bash-wrappers.html">We&#x27;re in the same boat. All our internal Claude skills now come with bash scripts, which wrap tool calls…</a></h2>
+    <p class="excerpt">Bonus point is that you can whitelist particular script, so you never stopped by permission prompt anymore. Eg &quot;Bash(psql-readonly *)&quot; allows readonly queries to our Postgres replica.</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">20 February 2026</p>
+    <h2><a href="2026-02-agents-need-pure-speed.html">The dev crowd is chasing more AI intelligence, skills, memory, etc. All I want is pure speed.</a></h2>
+    <p class="excerpt">Watching agents, waiting for sub-agents, stressing about long context compaction are the dumbest things ever. Give me speed, so I can forget about this. With the current state of AI, most…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">8 February 2026</p>
+    <h2><a href="2026-02-handy-voice-dictation.html">After seeing one too many Youtube promos, I finally decided to try Wispr Flow... and ended up with Handy…</a></h2>
+    <p class="excerpt">It hasn&#x27;t been long, but it already became one of my top used apps. Bonus points for being open source. Give it a try - speaking to computer is fun.</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">6 February 2026</p>
+    <h2><a href="2026-02-sev-backfill-with-agents.html">It was one of those days today. 6 hours fighting a SEV, then 3 hours backfilling the data.</a></h2>
+    <p class="excerpt">This time it was different though: - Instead of juggling the usual suspects (AWS console, Grafana, etc), it was all through Claude with read-only access to psql, kubectl, git, etc. -…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">9 January 2026</p>
+    <h2><a href="2026-01-ai-maintained-codebase-drift.html">I keep hearing from folks, who didn&#x27;t touch their codebase for months - all development supposedly done…</a></h2>
+    <p class="excerpt">I&#x27;m a heavy user of AI myself, but when working on a non-trivial codebase I constantly have to code - sometimes it&#x27;s a quick fix that is easier to do than explain, sometimes it&#x27;s a cleanup…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">3 December 2025</p>
+    <h2><a href="2025-12-third-party-terminals-comeback.html">I know I’m late to the party, but third-party terminals having a real comeback in the age of AI agents. I…</a></h2>
+    <p class="excerpt">Welcome Ghostty!</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">13 November 2025</p>
+    <h2><a href="2025-11-ai-code-that-survives.html">If you&#x27;re like me, you generate a lot of code with AI, yet not much of it survives till the next commit.</a></h2>
+    <p class="excerpt">My intuition was that the speed of code generation is inversely proportional to the final outcomes, since I constantly have to simplify, rewrite, or throw away AI code. I also wanted to get…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">4 November 2025</p>
+    <h2><a href="2025-11-load-testing-write-path.html">Did load testing earlier this week for my new project - to confirm my Cloud vs PaaS choice, and DB disk…</a></h2>
+    <p class="excerpt">Focused on the write path, since it&#x27;s more demanding than reads. Started with a budget setup on GCP, with 2x smallest CloudRun instances, and single-vCPU Postgres machine. Altogether, about…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">30 October 2025</p>
+    <h2><a href="2025-10-time-in-distributed-systems.html">Time is the most fascinating aspect of distributed systems. Especially in finance, driven by competition and…</a></h2>
+    <p class="excerpt">I still remember reading the Google Spanner paper for the first time and thinking: “Is that even possible?”. Their use of atomic clocks and GPS infrastructure had enabled things that didn&#x27;t…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">17 October 2025</p>
+    <h2><a href="2025-10-why-ai-code-pushes-fail.html">I&#x27;m jealous of people who can continuously push thousands of lines with AI.</a></h2>
+    <p class="excerpt">For some reason, every time I&#x27;m trying this, I stumble on something: - AI specs are banal and verbose, so I have to rewrite myself - Code is poorly organised, so I have to make decisions -…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">2 October 2025</p>
+    <h2><a href="2025-10-good-technical-content-on-linkedin.html">One of those rare moments when you can find solid technical content on LinkedIn. They make it look simple…</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">28 September 2025</p>
+    <h2><a href="2025-09-sqlalchemy-connection-retries.html">Lack of connection retries is one of the many quirks of SQLAlchemy</a></h2>
+    <p class="excerpt">It’s a deep technical topic, relevant for anyone chasing five-nines reliability. Especially in microservices environments, where connectivity is affected by network congestion, port…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">11 September 2025</p>
+    <h2><a href="2025-09-prototype-first-reliability.html">&quot;Start with a prototype&quot; is one of my go-to coaching points. This time, I didn’t follow it myself.</a></h2>
+    <p class="excerpt">We were working on the reliability of a particular subsystem, aiming for five-nines territory. Usual steps: deep dive into tech stack and external dependencies, research industry sources…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">21 August 2025</p>
+    <h2><a href="2025-08-ai-gains-vs-context-switching.html">AI gives engineers a 20-40% productivity boost. Yet context switching kills all these gains.</a></h2>
+    <p class="excerpt">Back in the day the major offenders were meetings, slow machines, and poor software. You had to grind hard to solve these issues, because of tech and knowledge gaps. Today it&#x27;s different -…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">15 July 2025</p>
+    <h2><a href="2025-07-staff-system-design-interviews.html">Clearing System Design interviews at the Staff+ level remains a mystery. Even if you go for best-in-class…</a></h2>
+    <p class="excerpt">Sys Design is hard - you need to master foundations, manage time and comms, make solution future-proof, etc. Common prep materials make it worse with overly complex examples like social…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">2 July 2025</p>
+    <h2><a href="2025-07-test-suite-3x-faster.html">I made our test suite 3x faster this week. Doesn’t seem a big deal… until you put it in the context of our AI…</a></h2>
+    <p class="excerpt">I started crafting our game plan less than two months ago, since there was no AI playbook to borrow. How about those shiny AI success stories? They don’t work if you’re not a solo…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">20 June 2025</p>
+    <h2><a href="2025-06-building-international-teams.html">Coming home from Porto, I remind myself that building international teams is not just a challenge, but a big…</a></h2>
+    <p class="excerpt">- 4 days of deep work with our local team. Projects scoped out and kicked off - 10+ candidates and industry peers met. Lots of insights, follow ups booked - 50+ km covered in early morning…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">5 June 2025</p>
+    <h2><a href="2025-06-problem-solving-mental-models.html">Adding to the list below: my go-to mental models for problem solving.</a></h2>
+    <p class="excerpt">- Customer/data flow: visualise journeys (e.g. funnel, flywheel, timeline) to understand and measure problem. - Decision matrix (aka traffic light): simplify complex tradeoffs, reach…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">29 April 2025</p>
+    <h2><a href="2025-04-standups-before-lunch.html">I used to put the standups just before the lunch break. It&#x27;s like a habit stacking, but with an extra bonus…</a></h2>
+  </article>
+  <article class="post-item">
+    <p class="meta">31 March 2025</p>
+    <h2><a href="2025-03-em-interview-takeaways.html">I finished last year as a top-5 interviewer across WhatsApp Engineering, focusing mainly on EM loops. Here…</a></h2>
+    <p class="excerpt">1. Don&#x27;t rely on first impressions. Good candidates have a lot to share, and it takes time to evaluate their performance. Now I&#x27;m taking time to reflect, often taking a day before…</p>
+  </article>
+  <article class="post-item">
+    <p class="meta">11 February 2025</p>
+    <h2><a href="2025-02-supporting-five-teams-at-meta.html">I had the privilege of supporting five teams during my time as a Manager at Meta. Unfortunately, some of my…</a></h2>
+    <p class="excerpt">If you&#x27;re looking for Backend or Mobile talent with Mid-Career to Senior experience, please reach out. All of them are seeking opportunities in London, with some requiring visa support…</p>
+  </article>
+</div>
+</main>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+  <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<script>
+(function () {
+  const root = document.documentElement;
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We&#x27;re in the same boat. All our internal Claude skills now come with bash scripts, which wrap tool calls… — Oleg Yaroshevych</title>
+<meta name="description" content="Bonus point is that you can whitelist particular script, so you never stopped by permission prompt anymore. Eg &quot;Bash(psql-readonly *)&quot; allows readonly queries to our Postgres replica.">
+<script>
+try {
+  const t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch (e) {}
+</script>
+<meta name="author" content="Oleg Yaroshevych">
+<meta property="article:published_time" content="2026-03-11T07:51:57.165Z">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../">Oleg Yaroshevych</a>
+</header>
+<main>
+<article>
+  <header class="post-header">
+    <p class="post-meta">11 March 2026</p>
+  </header>
+  <div class="post-body">
+<p>We're in the same boat. All our internal Claude skills now come with bash scripts, which wrap tool calls, REST API calls, etc. Saves tokens and prevents common mistakes. We don't even bother with MCP anymore.</p>
+<p>Bonus point is that you can whitelist particular script, so you never stopped by permission prompt anymore. Eg "Bash(psql-readonly *)" allows readonly queries to our Postgres replica.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-nav">
+      <a href="./">← All posts</a>
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7437404936507703297/">Comment on LinkedIn →</a>
+    </div>
+  </footer>
+</article>
+</main>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+  <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<script>
+(function () {
+  const root = document.documentElement;
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

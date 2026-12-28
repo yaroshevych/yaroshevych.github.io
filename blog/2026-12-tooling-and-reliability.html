@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>As of last month, more than half of my team&#x27;s effort went into tooling and reliability. Ask anyone in hedge… — Oleg Yaroshevych</title>
+<meta name="description" content="Back in big tech, I&#x27;d usually set aside 20% of team time for non-project work. Maybe 40% if the system is unstable. Not anymore. When one person ships 100 PRs/day, execution is no longer…">
+<script>
+try {
+  const t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch (e) {}
+</script>
+<meta name="author" content="Oleg Yaroshevych">
+<meta property="article:published_time" content="2026-12-25T01:21:14.414Z">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../">Oleg Yaroshevych</a>
+</header>
+<main>
+<article>
+  <header class="post-header">
+    <p class="post-meta">25 December 2026</p>
+  </header>
+  <div class="post-body">
+<p>As of last month, more than half of my team's effort went into tooling and reliability. Ask anyone in hedge funds, they'll say it's crazy. Yet we shipped more than expected, and with higher reliability. What a time to be in engineering. </p>
+<p>Back in big tech, I'd usually set aside 20% of team time for non-project work. Maybe 40% if the system is unstable. Not anymore. When one person ships 100 PRs/day, execution is no longer the bottleneck, everything around is: requirements from business, roadmap continuity, DevX, verification, release process, oncall, data ops, etc.</p>
+<p>Best things in life* are measurable, and it was great to see that we broke a set of internal records: CI/CD is fastest ever, the model runtime is fastest ever, the amount of data and number of data checks is highest as well, my personal PR count is highest in my career, and the cherry on top - the longest time with no SLO violations.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-nav">
+      <a href="./">← All posts</a>
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7542036703641956352/">Comment on LinkedIn →</a>
+    </div>
+  </footer>
+</article>
+</main>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+  <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<script>
+(function () {
+  const root = document.documentElement;
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

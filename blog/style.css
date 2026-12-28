@@ -1,0 +1,92 @@
+:root {
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --accent-color: #cc0000;
+  --secondary-color: #666666;
+  --border-color: #eeeeee;
+  --code-bg: #f6f6f6;
+}
+[data-theme="dark"] {
+  --background-color: rgb(17, 17, 16);
+  --text-color: rgb(209, 207, 200);
+  --accent-color: rgb(230, 103, 92);
+  --secondary-color: rgb(139, 137, 130);
+  --border-color: rgb(42, 42, 39);
+  --code-bg: rgb(28, 28, 26);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 3rem 1rem 5rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+a { color: var(--accent-color); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .3s; }
+a:hover { border-bottom-color: var(--accent-color); }
+
+.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 3rem; }
+.site-name { color: var(--text-color); font-size: 1.15rem; }
+.site-header nav { display: flex; gap: 1.1rem; font-size: 1rem; }
+
+h1 { font-size: 2.1rem; font-weight: normal; letter-spacing: -0.02em; line-height: 1.25; }
+.page-header { margin-bottom: 2.5rem; }
+.page-header p { color: var(--secondary-color); margin-top: .4rem; }
+
+.post-list { display: flex; flex-direction: column; }
+.post-item { padding: 1.5rem 0; }
+.post-item:first-child { padding-top: 0; }
+.post-item h2 { font-size: 1.35rem; font-weight: normal; line-height: 1.35; margin: .25rem 0 .4rem; }
+.post-item h2 a { color: var(--text-color); }
+.post-item h2 a:hover { color: var(--accent-color); border-bottom-color: var(--accent-color); }
+.post-item .meta { font-size: .85rem; color: var(--secondary-color); letter-spacing: .02em; }
+.post-item .excerpt { color: var(--secondary-color); font-size: .98rem; }
+
+.post-meta { font-size: .9rem; color: var(--secondary-color); margin-bottom: .7rem; }
+.post-header { margin-bottom: 1.75rem; }
+.post-title { margin-bottom: 0; }
+.post-body { font-size: 1.1rem; }
+.post-body p { margin-bottom: 1.15rem; }
+.post-body h2, .post-body h3 { font-weight: normal; line-height: 1.35; margin: 1.9rem 0 .8rem; }
+.post-body h2 { font-size: 1.45rem; }
+.post-body h3 { font-size: 1.2rem; }
+.post-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 1.9rem 0; }
+.post-body ul, .post-body ol { margin: 0 0 1.15rem 1.4rem; }
+.post-body li { margin-bottom: .35rem; }
+.post-body li > p { margin-bottom: .35rem; }
+.post-body li > p:last-child { margin-bottom: 0; }
+.post-body a { border-bottom: 1px solid var(--accent-color); word-break: break-word; }
+.post-body blockquote { border-left: 3px solid var(--border-color); padding-left: 1rem; color: var(--secondary-color); margin-bottom: 1.15rem; }
+.post-body code { font-size: .92em; background: var(--code-bg); padding: .1em .3em; border-radius: 3px; }
+
+.post-footer { margin-top: 2.5rem; font-size: 1rem; }
+.post-nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.metadata { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.1rem; margin-bottom: 1.25rem; }
+.metadata dt { color: var(--secondary-color); }
+.metadata dd { color: var(--text-color); word-break: break-word; }
+.metadata code { font-size: .85em; background: var(--code-bg); padding: .1em .3em; border-radius: 3px; }
+
+
+.theme-toggle {
+  position: fixed;
+  top: .9rem;
+  right: .9rem;
+  background: none;
+  border: 0;
+  padding: .35rem;
+  cursor: pointer;
+  color: var(--secondary-color);
+  line-height: 0;
+  border-radius: 50%;
+}
+.theme-toggle:hover { color: var(--accent-color); }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun, :root:not([data-theme="dark"]) .icon-sun { display: none; }
+
+@media (max-width: 700px) {
+  body { padding: 2rem 1rem 4rem; }
+  h1 { font-size: 1.7rem; }
+  .site-header { flex-direction: column; align-items: flex-start; gap: .4rem; margin-bottom: 2rem; }
+}
